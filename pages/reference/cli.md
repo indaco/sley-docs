@@ -219,7 +219,7 @@ sley set <version> [options]
 | `--quiet`, `-q`       | Suppress module-level output, show summary only           |
 | `--format`            | Output format: text, json, table (default: "text")        |
 
-An empty value (`--pre ""` or `--meta ""`) removes that part. If the flags and the version argument do not make a valid version, `set` fails and changes no file.
+An empty value (`--pre ""` or `--meta ""`) removes that part. If the flags and the version argument do not make a version that sley can read, `set` fails and changes no file.
 
 **Examples:**
 
