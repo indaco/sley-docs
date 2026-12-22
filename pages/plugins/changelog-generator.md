@@ -13,6 +13,8 @@ The changelog generator plugin automatically generates changelog entries from co
 
 <PluginMeta :enabled="false" type="generator" />
 
+The plugin needs git 2.24 or later.
+
 ## Features
 
 - Automatic changelog generation from conventional commits
@@ -317,6 +319,8 @@ Lists unique contributors per version and detects first-time contributors.
 | `show-new-contributors`   | bool   | true    | Enable "New Contributors" section                                          |
 | `new-contributors-format` | string | (auto)  | Go template for new contributor entries                                    |
 | `new-contributors-icon`   | string | `🎉`    | Icon before "New Contributors" header (requires `use-default-icons: true`) |
+| `usernames`               | map    | (none)  | Commit email address to username (sley v0.13.3 or later)                   |
+| `exclude`                 | array  | (none)  | Authors to leave out of the contributor sections                           |
 
 Template variables: `.Name`, `.Username`, `.Email`, `.Host`. New contributors also have `.PRNumber` and `.CommitHash`.
 
@@ -338,6 +342,57 @@ contributors:
 - [@johndoe](https://github.com/johndoe)
 ```
 
+#### Usernames
+
+sley gets the username of a commit author from the first source that gives a valid one:
+
+1. The `usernames` entry for the commit email address. The match ignores case.
+2. A GitHub, GitLab or Codeberg noreply email address. If the name in that address is not a valid username, the search stops here.
+3. The author name, in lowercase and without spaces.
+
+A valid username has only ASCII letters, digits, `_`, `.` and `-`. It does not start with `.` or `-`, and does not end with `.`.
+
+If no source gives a valid username, sley writes the plain author name, with no `@` and no link. This includes bot noreply addresses such as `dependabot[bot]`.
+
+The name in source 3 is a guess. A valid guess can be the wrong account. Use `usernames` to correct it:
+
+```yaml
+contributors:
+  enabled: true
+  usernames:
+    jane.doe@example.com: jdoe
+```
+
+A mapped user links to the host of the git remote. sley versions before v0.13.3 do not accept the `usernames` key.
+
+Two commits have the same author when they have the same username. An author with no username matches by email address or by name, so two such people with one name count as one. The Contributors section lists each person once, with the same rules. Two different usernames stay two entries, also when they share an email address.
+
+For a `git@` remote whose host is not a known provider, sley asks `ssh -G` for the real host, so an SSH host alias such as `git@github-work:owner/repo.git` links to the right place. An alias with a dot changes only if the real host is a known provider.
+
+In a custom format, `.Username` is empty for an author with no username. If a format prints a missing username, sley writes the default entry instead. Use a condition around the handle to keep your format:
+
+```yaml
+contributors:
+  enabled: true
+  format: "- {{.Name}}{{if .Username}} (@{{.Username}}){{end}}"
+```
+
+### Exclude Bots
+
+Use `exclude` to leave bots out of "Contributors" and "New Contributors":
+
+```yaml
+contributors:
+  enabled: true
+  exclude:
+    - "[bot]" # GitHub App bots, such as dependabot[bot]
+    - "renovate"
+```
+
+An entry is plain text, not a regex. An author is left out when the name, email or username contains it. The match ignores case, so keep entries specific: `bot` also matches a person named "Abbott". Put quotes around `"[bot]"`, because YAML reads `[bot]` as a list.
+
+The commits of an excluded author stay in the changelog. The `github` format still shows the author on each of those entries. To remove commits, use `exclude-patterns`.
+
 ### Text From Git
 
 Author names, emails and commit subjects are escaped before they go into the changelog. This lowers the risk that a commit adds a link or HTML, but it is not a full sanitizer. Read the changelog before you publish it.
@@ -347,6 +402,7 @@ Author names, emails and commit subjects are escaped before they go into the cha
 - In a custom format, `.Email` is empty when the value is not a plain email address.
 - In a custom format, do not put `.Name` or `.Username` between `<` and `>`. The value can then become an HTML tag.
 - A custom format that uses `printf "%p"` or `printf "%w"` gets the default entry.
+- In a custom format, `.Name` and `.Email` print escaped, and a condition such as `eq .Name "x"` compares the original value. Inside backticks they print without escapes. A backtick in a name or email shows as `'`.
 
 ## Multi-Module Output Paths
 

@@ -324,6 +324,11 @@ plugins:
     contributors:
       enabled: true
       show-new-contributors: true
+      # Commit email address to username (sley v0.13.3 or later)
+      # usernames:
+      #   jane.doe@example.com: jdoe
+      exclude:
+        - "[bot]" # leave bots out of the contributor sections
 
   # Tag Manager
   tag-manager:
