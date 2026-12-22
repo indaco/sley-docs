@@ -343,7 +343,7 @@ contributors:
 Author names, emails and commit subjects are escaped before they go into the changelog. This lowers the risk that a commit adds a link or HTML, but it is not a full sanitizer. Read the changelog before you publish it.
 
 - Bare URLs, email addresses and `@name` mentions stay active. A mention in release notes can notify that person.
-- GitHub release notes can show text between `$` signs as math. The escaping does not prevent this.
+- A `$` is written as `\$<span></span>`, so that GitHub does not read it as math. The page shows a plain `$`; the raw file shows the full text.
 - In a custom format, `.Email` is empty when the value is not a plain email address.
 - In a custom format, do not put `.Name` or `.Username` between `<` and `>`. The value can then become an HTML tag.
 - A custom format that uses `printf "%p"` or `printf "%w"` gets the default entry.
