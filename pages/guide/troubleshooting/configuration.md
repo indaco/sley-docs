@@ -79,9 +79,9 @@ plugins:
 contributors:
   format: @{username}
 
-# Correct
+# Correct: a quoted Go template
 contributors:
-  format: "@{username}"
+  format: "- {{if .Username}}@{{.Username}}{{else}}{{.Name}}{{end}}"
 ```
 
 ## Configuration not being applied
