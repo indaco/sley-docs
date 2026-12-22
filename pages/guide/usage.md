@@ -197,7 +197,13 @@ sley set 1.0.0 --meta ci.001
 # Combine pre-release and metadata
 sley set 1.0.0 --pre alpha --meta build.42
 # Output: .version is now 1.0.0-alpha+build.42
+
+# Give the full version as one argument
+sley set 1.0.0-rc.1+build.42
+# Output: .version is now 1.0.0-rc.1+build.42
 ```
+
+`--pre` and `--meta` override that part of the version argument. An empty value (`--pre ""`) removes the part.
 
 #### Multi-Module Projects
 

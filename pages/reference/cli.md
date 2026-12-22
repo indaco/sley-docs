@@ -205,8 +205,8 @@ sley set <version> [options]
 
 | Option                | Description                                               |
 | --------------------- | --------------------------------------------------------- |
-| `--pre`               | Set pre-release label (e.g., beta.1)                      |
-| `--meta`              | Set build metadata (e.g., ci.001)                         |
+| `--pre`               | Set pre-release label; overrides the one in `<version>`   |
+| `--meta`              | Set build metadata; overrides the one in `<version>`      |
 | `--all`, `-a`         | Set version for all discovered modules                    |
 | `--module`, `-m`      | Set version for specific module by name                   |
 | `--modules`           | Set version for multiple modules (comma-separated)        |
@@ -224,6 +224,18 @@ sley set <version> [options]
 ```bash
 # Single-root: Set version
 sley set 2.0.0
+# => .version is now 2.0.0
+
+# Full version: the pre-release and the build metadata are kept
+sley set 2.0.0-rc.1+7
+# => .version is now 2.0.0-rc.1+7
+
+# A flag overrides its own part only
+sley set 2.0.0-rc.1+7 --pre beta.1
+# => .version is now 2.0.0-beta.1+7
+
+# An empty flag removes its part
+sley set 2.0.0-rc.1+7 --pre "" --meta ""
 # => .version is now 2.0.0
 
 # Coordinated versioning: Set all modules to same version
