@@ -63,14 +63,8 @@ extensions:
       api-url: https://api.github.com
 ```
 
-::: tip Disable Commit Parser
-When using this extension, set `commit-parser: false` in your config. The extension sets the definitive version - no additional bump should be applied.
-
-```yaml
-plugins:
-  commit-parser: false # Let the extension control the version
-```
-
+::: tip Use bump auto
+`sley bump auto` runs the extension as a pre-bump hook. If the version of the extension differs from the current one, sley writes it without an increment. If it is the same, sley increments it. `bump patch`, `minor` and `major` increment that version.
 :::
 
 ### Configuration Options
@@ -211,12 +205,12 @@ When the extension fails, the version bump is blocked to prevent inconsistent st
 
 ## Troubleshooting
 
-| Issue                                 | Solution                                                                         |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| "GitHub API rate limit exceeded"      | Set `github-token` with a GitHub personal access token                           |
-| "Repository not found or no releases" | Check repo format is `owner/repo`, ensure releases exist                         |
-| "Version not changing"                | Ensure `commit-parser: false` is set                                             |
-| JSON parsing issues                   | Install `jq` or `jaq` for robust parsing: `brew install jq` / `brew install jaq` |
+| Issue                                 | Solution                                                                                                                                                                                     |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "GitHub API rate limit exceeded"      | Set `github-token` with a GitHub personal access token                                                                                                                                       |
+| "Repository not found or no releases" | Check repo format is `owner/repo`, ensure releases exist                                                                                                                                     |
+| "Version not changing"                | `sley bump auto` runs the extension as a pre-bump hook. It writes the version of the extension without an increment if it differs from the current one, and increments it if it is the same. |
+| JSON parsing issues                   | Install `jq` or `jaq` for robust parsing: `brew install jq` / `brew install jaq`                                                                                                             |
 
 ### "GitHub API rate limit exceeded"
 
@@ -242,7 +236,7 @@ Create a token at: [github.com/settings/tokens](https://github.com/settings/toke
 
 ### "Version not changing"
 
-Ensure `commit-parser: false` is set. Otherwise, sley may recalculate and override the version.
+`sley bump auto` runs the extension as a pre-bump hook. If the version of the extension differs from the current one, sley writes it without an increment. If it is the same, sley increments it. `bump patch`, `minor` and `major` increment that version.
 
 ### Using with jq/jaq vs without
 

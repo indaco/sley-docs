@@ -186,6 +186,8 @@ sley bump patch
 ::: tip Extensions Run First
 Pre-bump extensions execute **before** plugin validations. This allows extensions to set up state (e.g., fetch a version from an external source and update `.version`) before plugins like `dependency-check` validate consistency. After pre-bump extensions complete, sley re-reads the `.version` file to pick up any changes.
 
+One exception: `bump auto` on a single `.version` file runs the release gate before the pre-bump extensions.
+
 See the complete [Execution Order diagram](/plugins/#execution-order) on the Plugins page.
 :::
 
@@ -291,6 +293,8 @@ When you run `sley bump`, hooks execute in this sequence:
 3. **Version bumped** (.version file updated)
 4. **Plugin post-actions** run (dependency-check sync, changelog, tags)
 5. **Post-bump extensions** run last (notifications, deployments)
+
+One exception: `bump auto` on a single `.version` file runs the release gate before the pre-bump extensions.
 
 See the [complete execution flow diagram](/plugins/#execution-order) for details.
 

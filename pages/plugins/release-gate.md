@@ -74,6 +74,10 @@ The plugin detects these patterns in recent commit messages:
 - `DO NOT MERGE` (case-insensitive)
 - `DNM`
 
+::: warning Hooks that edit files
+`bump auto` on a single `.version` file checks the release gate before the pre-bump extension hooks. All other bumps (`patch`, `minor`, `major`, `release`, `pre`, and every multi-module `bump auto`: with `--all`, `--module`, `--modules`, `--pattern`, or in a workspace that sley detects) check it after them. For these, if a hook edits a tracked file, `.version` included, or creates an untracked file, `require-clean-worktree` refuses the bump.
+:::
+
 ## Branch Pattern Matching
 
 Branch patterns support glob-style wildcards:

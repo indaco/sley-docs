@@ -127,6 +127,8 @@ During a version bump, extensions and plugins execute in a specific order:
 
 ::: tip Extensions Run First
 Pre-bump extensions execute **before** plugin validations. This allows extensions to set up state (e.g., fetch a version from an external source and update `.version`) before plugins validate consistency. After pre-bump extensions complete, sley re-reads the `.version` file to pick up any changes.
+
+One exception: `bump auto` on a single `.version` file runs the release gate before the pre-bump extensions.
 :::
 
 ::: info Command Coverage
