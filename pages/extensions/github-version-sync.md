@@ -63,14 +63,8 @@ extensions:
       api-url: https://api.github.com
 ```
 
-::: tip Disable Commit Parser
-When using this extension, set `commit-parser: false` in your config. The extension sets the definitive version - no additional bump should be applied.
-
-```yaml
-plugins:
-  commit-parser: false # Let the extension control the version
-```
-
+::: tip Use bump auto
+The extension writes the version to the `.version` file. Then run `sley bump auto`: it writes a version that the extension sets, if that version differs from the current one. `bump patch`, `minor` and `major` increment that version.
 :::
 
 ### Configuration Options
