@@ -57,7 +57,7 @@ sley show --all
 
 Runs the full plugin pipeline per module - the same steps as a single-module bump:
 
-1. **Pre-bump**: extension hooks and validations (release gate, version policy, dependency consistency, tag availability) run for all modules first. If any module fails, no versions are written.
+1. **Pre-bump**: the extension hooks of all modules run first. Then the validations (release gate, version policy, dependency consistency, tag availability) run for all modules. If a module fails, sley does not bump any module. `bump auto` writes a version that a hook sets without another increment. If `bump auto` is refused, it restores the version files to their content from before the hooks.
 2. **Bump**: version files are updated (supports `--parallel`).
 3. **Post-bump**: changelog generation, dependency sync, audit log, extension hooks, commit, and tag creation run sequentially per module.
 

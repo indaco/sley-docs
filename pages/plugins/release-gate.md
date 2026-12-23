@@ -74,6 +74,10 @@ The plugin detects these patterns in recent commit messages:
 - `DO NOT MERGE` (case-insensitive)
 - `DNM`
 
+::: warning Hooks that edit files
+The release gate runs after the pre-bump extension hooks. If a hook edits a tracked file, `.version` included, `require-clean-worktree` refuses the bump each time.
+:::
+
 ## Branch Pattern Matching
 
 Branch patterns support glob-style wildcards:
