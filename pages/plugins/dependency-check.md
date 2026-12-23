@@ -328,9 +328,9 @@ Flow: dependency-check validates -> version updated -> files synced -> tag creat
 | Invalid format   | Bump aborted with parse error                  |
 | Pattern mismatch | Bump aborted (regex must have capturing group) |
 
-With `auto-sync: true`, `sley bump` and `sley pre` first check each configured JSON file. They stop before they change a file when a JSON file is missing, is not valid, or cannot take the new version. A file with comments, a trailing comma or a byte order mark is not valid, and so is an empty file. A file cannot take the new version when `field` does not fit its content, or when a duplicate key hides the value. A file that has a value that is exactly `sley-version-probe` is refused too, because the check reserves it. Repair the file and run the command again.
+With `auto-sync: true`, `sley bump` and `sley pre` first check each configured JSON and YAML file. They stop before they change a file when one of these files is missing, is not valid, or cannot take the new version. A JSON file with comments, a trailing comma or a byte order mark is not valid, and so is an empty file. A JSON file cannot take the new version when `field` does not fit its content, or when a duplicate key hides the value. A JSON file that has a value that is exactly `sley-version-probe` is refused too, because the check reserves it. Repair the file and run the command again.
 
-YAML files have no such check. With `auto-sync: true`, `sley pre` stops with a parse error when a configured YAML file has no data, for example when it is empty or has only comments. At that point `.version` already has the new version, and the files after the empty one in the list are not synced. Add the version field to the file and run the same command again. With `--inc`, the second run increments the number again.
+A YAML file is refused when it is not valid, has no data, does not have the `field`, or has a value there that is not a string. It is also refused when the version uses an anchor, an alias, a tag, block text or an escape, or when the field is below an anchor or comes from a merge key. An explicit key (`? version`) and a file with only CR line ends are refused too. A byte order mark is permitted, and it stays in the file.
 
 ## Common errors
 
@@ -401,7 +401,8 @@ For more troubleshooting help, see the [Troubleshooting Guide](/guide/troublesho
 ## Limitations
 
 - Regex patterns must have exactly one capturing group
-- File modifications use basic formatting (JSON: 2-space indent)
+- In a YAML file, sley changes only the version text, in the first document. Comments, key order, quotes, line ends and the other documents stay
+- A TOML file loses its comments and key order when sley writes the version
 - Binary files are not supported
 
 ## See Also
