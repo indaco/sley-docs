@@ -31,7 +31,7 @@ With just `enabled: true`, you get access to the `sley tag` commands for manual 
 
 With both `enabled: true` and `auto-create: true`, the plugin integrates with the bump workflow:
 
-1. **Before bump**: validates that the target tag doesn't already exist (fail-fast)
+1. **Before bump**: validates that git can create the target tag (fail-fast)
 2. **After bump**: runs post-bump actions (changelog, dependency sync, etc.)
 3. **Commit**: stages and commits all bump-modified files using the `commit-message-template`
 4. **Tag**: creates a git tag pointing to the release commit
@@ -306,6 +306,12 @@ sley bump minor
 # Version file remains unchanged
 ```
 
+The bump also stops before it changes the version file in these cases:
+
+- git refuses the tag name, for example when the module directory name starts with `.` or contains `..`.
+- The tag name starts with `-`.
+- A different tag uses a part of the tag path. For example, the tag `cobra` prevents the tag `cobra/v1.0.0`.
+
 ::: info
 Tag validation only applies to automatic mode. In manual mode, `sley tag create` validates at the time you run it.
 :::
@@ -325,6 +331,14 @@ plugins:
 Flow (with `auto-create: true`): commit-parser analyzes -> tag-manager validates -> version updated -> changes committed -> tag created and pushed
 
 ## Common errors
+
+### `"<tag>" is not a valid tag name`
+
+git refuses the tag name, or the name starts with `-`. The name contains the `prefix` and, with `{module_path}`, the directory of the `.version` file. Change the prefix or the directory name. Also use this check when you give `--path`: a path that goes through a symbolic link can give a name with `..`.
+
+### `tag <tag> cannot be created: tag "<other>" exists`
+
+git cannot store both tags. Delete or rename the other tag, or change the `prefix`.
 
 ### `Error: tag-manager plugin is not enabled`
 
