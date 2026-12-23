@@ -271,7 +271,7 @@ This ensures all modules always have the same version as the root `.version` fil
 
 ### Validation (Before Bump)
 
-The plugin reads each configured file before the bump. With `auto-sync: true`, it also checks that each JSON file can take the new version. It does not do this check for the other formats. If it finds an error, the bump is aborted. With `auto-sync: false`, an inconsistency also aborts the bump.
+The plugin reads each configured file before the bump. With `auto-sync: true`, it also checks that each JSON and YAML file can take the new version. It does not do this check for the other formats. If it finds an error, the bump is aborted. With `auto-sync: false`, an inconsistency also aborts the bump.
 
 ### Auto-Sync (After Bump or Pre)
 
