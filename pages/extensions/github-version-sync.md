@@ -211,12 +211,12 @@ When the extension fails, the version bump is blocked to prevent inconsistent st
 
 ## Troubleshooting
 
-| Issue                                 | Solution                                                                         |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| "GitHub API rate limit exceeded"      | Set `github-token` with a GitHub personal access token                           |
-| "Repository not found or no releases" | Check repo format is `owner/repo`, ensure releases exist                         |
-| "Version not changing"                | Ensure `commit-parser: false` is set                                             |
-| JSON parsing issues                   | Install `jq` or `jaq` for robust parsing: `brew install jq` / `brew install jaq` |
+| Issue                                 | Solution                                                                                                         |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| "GitHub API rate limit exceeded"      | Set `github-token` with a GitHub personal access token                                                           |
+| "Repository not found or no releases" | Check repo format is `owner/repo`, ensure releases exist                                                         |
+| "Version not changing"                | Use `sley bump auto`: it writes a version that the extension sets, if that version differs from the current one. |
+| JSON parsing issues                   | Install `jq` or `jaq` for robust parsing: `brew install jq` / `brew install jaq`                                 |
 
 ### "GitHub API rate limit exceeded"
 
@@ -242,7 +242,7 @@ Create a token at: [github.com/settings/tokens](https://github.com/settings/toke
 
 ### "Version not changing"
 
-Ensure `commit-parser: false` is set. Otherwise, sley may recalculate and override the version.
+Use `sley bump auto`: it writes a version that the extension sets, if that version differs from the current one. `bump patch`, `minor` and `major` increment that version.
 
 ### Using with jq/jaq vs without
 
