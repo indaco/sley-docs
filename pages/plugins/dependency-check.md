@@ -271,7 +271,7 @@ This ensures all modules always have the same version as the root `.version` fil
 
 ### Validation (Before Bump)
 
-The plugin validates that all configured files can be updated. If inconsistencies or errors are detected, the bump is aborted.
+The plugin reads each configured file before the bump. With `auto-sync: true`, it also checks that each JSON file can take the new version. It does not do this check for the other formats. If it finds an error, the bump is aborted. With `auto-sync: false`, an inconsistency also aborts the bump.
 
 ### Auto-Sync (After Bump or Pre)
 
@@ -327,6 +327,8 @@ Flow: dependency-check validates -> version updated -> files synced -> tag creat
 | File not found   | Bump aborted with error                        |
 | Invalid format   | Bump aborted with parse error                  |
 | Pattern mismatch | Bump aborted (regex must have capturing group) |
+
+With `auto-sync: true`, `sley bump` and `sley pre` first check each configured JSON file. They stop before they change a file when a JSON file is missing, is not valid, or cannot take the new version. A file with comments, a trailing comma or a byte order mark is not valid, and so is an empty file. A file cannot take the new version when `field` does not fit its content, or when a duplicate key hides the value. A file that has a value that is exactly `sley-version-probe` is refused too, because the check reserves it. Repair the file and run the command again.
 
 ## Common errors
 
