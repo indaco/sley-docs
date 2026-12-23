@@ -310,7 +310,7 @@ The bump also stops before it changes the version file in these cases:
 
 - git refuses the tag name, for example when the module directory name starts with `.` or contains `..`.
 - The tag name starts with `-`.
-- A different tag uses a part of the tag path. For example, the tag `cobra` prevents the tag `cobra/v1.0.0`.
+- A different tag uses a part of the tag path. For example, the tag `cobra` prevents the tag `cobra/v1.0.0`, and so does the tag `cobra/v1.0.0/x`.
 
 ::: info
 Tag validation only applies to automatic mode. In manual mode, `sley tag create` validates at the time you run it.
