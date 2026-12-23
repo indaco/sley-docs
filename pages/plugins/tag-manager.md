@@ -178,7 +178,7 @@ With this configuration, tags are automatically scoped per module:
   :::
 
 ::: warning Workspace required
-If `prefix` contains `{module_path}` but workspace discovery is not enabled, sley emits a configuration warning and the variable resolves to an empty string.
+If `prefix` contains `{module_path}` but workspace discovery is not enabled, sley emits a configuration warning. The variable is then the directory of the `.version` file. It is empty when that file is in the current directory.
 :::
 
 ### Per-Module Config Overrides
