@@ -68,6 +68,10 @@ plugins:
 | `no-minor-bump`              | Disallows minor version bumps                    | `enabled`: bool                     |
 | `no-patch-bump`              | Disallows patch version bumps                    | `enabled`: bool                     |
 
+::: info Versions from pre-bump hooks
+When a pre-bump hook sets the version of a module in a multi-module `bump auto`, the `no-*-bump` and `branch-constraint` rules check the step that the hook made: major, minor or patch. A change of only the pre-release counts as patch. In `bump auto` on a single `.version` file, these rules check the bump type `auto`.
+:::
+
 ## Rule Examples
 
 ### Pre-release Format
