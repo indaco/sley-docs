@@ -330,6 +330,8 @@ Flow: dependency-check validates -> version updated -> files synced -> tag creat
 
 With `auto-sync: true`, `sley bump` and `sley pre` first check each configured JSON file. They stop before they change a file when a JSON file is missing, is not valid, or cannot take the new version. A file with comments, a trailing comma or a byte order mark is not valid, and so is an empty file. A file cannot take the new version when `field` does not fit its content, or when a duplicate key hides the value. A file that has a value that is exactly `sley-version-probe` is refused too, because the check reserves it. Repair the file and run the command again.
 
+YAML files have no such check. With `auto-sync: true`, `sley pre` stops with a parse error when a configured YAML file has no data, for example when it is empty or has only comments. At that point `.version` already has the new version, and the files after the empty one in the list are not synced. Add the version field to the file and run the same command again. With `--inc`, the second run increments the number again.
+
 ## Common errors
 
 ### `Error: version mismatch in package.json: expected 1.2.3, found 1.2.2`
