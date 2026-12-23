@@ -71,7 +71,7 @@ plugins:
 ::: info Versions from pre-bump hooks
 When a pre-bump hook sets the version of a module in a multi-module `bump auto`, the `no-*-bump` and `branch-constraint` rules check the step that the hook made: major, minor or patch. A change of only the pre-release counts as patch. In `bump auto` on a single `.version` file, these rules check the bump type `auto`.
 
-With `--no-infer` or `commit-parser: false`, a module that no hook changed is also checked as `auto`. A `branch-constraint` then needs `auto` and the step types in `allowed`.
+A module that no hook changed is checked as `auto` when `--label` is not set and sley infers no bump type: with `--no-infer`, with `commit-parser: false`, or when neither the changelog parser nor the commits give one. A `branch-constraint` then needs `auto` and the step types in `allowed`.
 :::
 
 ## Rule Examples
