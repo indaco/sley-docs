@@ -46,7 +46,7 @@ For a version that gets a tag, the run stops with exit code 1 before sley writes
 
 A version file that `.gitignore` excludes and git does not track cannot go into a commit. The same applies to a link to such a file. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. Exception: `bump auto` on a single module does not stage its version file. It commits the other changed files and creates the tag. The exception is only for a file that `.gitignore` excludes, not for a file in a submodule.
 
-A version file that `git add` refuses, for example a file in a git submodule, also gets no tag, and sley leaves it out of the commit. Before sley creates a tag, it makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the new version, sley creates no tag for that module and exits 1.
+A version file that `git add` refuses, for example a file in a git submodule, also gets no tag. Sley leaves it out of the commit and exits 1. Before sley creates a tag, it makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the new version, sley creates no tag for that module and exits 1.
 
 Modules with the same tag name share one tag:
 
