@@ -37,6 +37,8 @@ With both `enabled: true` and `auto-create: true`, the plugin integrates with th
 4. **Tag**: creates a git tag pointing to the release commit
 5. Optionally pushes the tag to the remote repository
 
+With `bump --all`, sley makes one release commit for all modules, then creates the tag of each module on that commit. Modules that have the same tag name share one tag. If there is nothing to commit, sley creates the tags on the current commit.
+
 ::: info
 In automatic mode, sley commits all bump-modified files before creating the tag, ensuring the tag points to the correct release commit.
 :::
@@ -136,6 +138,12 @@ plugins:
     enabled: true
     auto-create: true
     commit-message-template: "release: {version} [{date}]"
+```
+
+With `bump --all`, one commit covers all modules. Each placeholder has the distinct values of the modules, joined with `, `. With the default template, the subject is:
+
+```text
+chore(release): api/v1.0.6, web/v2.0.6
 ```
 
 ## Tag Formats
