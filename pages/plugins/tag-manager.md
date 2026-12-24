@@ -146,6 +146,10 @@ With `bump --all`, one commit covers all modules. Each placeholder has the disti
 chore(release): api/v1.0.6, web/v2.0.6
 ```
 
+::: warning
+With many modules, this subject can be long. A `commit-msg` hook that limits the length of the subject can reject the commit. Then sley creates no tag, and the new versions stay in the version files. To prevent this, set a `commit-message-template` without placeholders, such as `chore(release): release modules`.
+:::
+
 ## Tag Formats
 
 | Version       | Prefix     | Tag Name         |
