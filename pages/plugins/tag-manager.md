@@ -33,14 +33,14 @@ With both `enabled: true` and `auto-create: true`, the plugin integrates with th
 
 1. **Before bump**: validates that the target tag doesn't already exist (fail-fast)
 2. **After bump**: runs post-bump actions (changelog, dependency sync, etc.)
-3. **Commit**: stages and commits all bump-modified files using the `commit-message-template`
+3. **Commit**: stages and commits all changed files that git does not ignore, also untracked files, using the `commit-message-template`
 4. **Tag**: creates a git tag pointing to the release commit
 5. Optionally pushes the tag to the remote repository
 
 With `bump --all`, sley makes one release commit for all modules, then creates the tag of each module on that commit. Modules that have the same tag name share one tag. If there is nothing to commit, sley creates the tags on the current commit.
 
 ::: info
-In automatic mode, sley commits all bump-modified files before creating the tag, ensuring the tag points to the correct release commit.
+In automatic mode, sley commits all changed files before creating the tag, ensuring the tag points to the correct release commit.
 :::
 
 ## Configuration
@@ -130,7 +130,7 @@ Available placeholders:
 
 ### Commit Message Template
 
-When `auto-create: true`, sley commits all bump-modified files before creating the tag. The `commit-message-template` option controls the commit message for that commit. It supports the same placeholders as `message-template`.
+When `auto-create: true`, sley commits all changed files that git does not ignore before it creates the tag. This includes untracked files and changes that are not from the bump. If git ignores changes to a version file (`assume-unchanged` or `skip-worktree`), sley creates no tag for that module. The `commit-message-template` option controls the commit message for that commit. It supports the same placeholders as `message-template`.
 
 ```yaml
 plugins:

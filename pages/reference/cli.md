@@ -283,7 +283,7 @@ sley bump <patch|minor|major|pre|auto|release> [options]
 | `--pre`               | Set pre-release label after bump (for patch/minor/major)                                                                                        |
 | `--meta`              | Set build metadata after bump                                                                                                                   |
 | `--preserve-meta`     | Keep existing build metadata                                                                                                                    |
-| `--all`, `-a`         | Operate on all discovered modules; runs the full pipeline per module (validation, bump, changelog, tags, audit log, dep-check, extension hooks) |
+| `--all`, `-a`         | Operate on all discovered modules; runs the pipeline per module (validation, bump, changelog, audit log, dep-check, hooks), then one commit      |
 | `--module`, `-m`      | Operate on specific module by name; runs the full pipeline for that module                                                                      |
 | `--modules`           | Operate on multiple modules (comma-separated)                                                                                                   |
 | `--pattern`           | Operate on modules matching glob pattern                                                                                                        |
