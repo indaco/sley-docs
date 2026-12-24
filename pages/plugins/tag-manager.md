@@ -46,6 +46,8 @@ Before sley writes a file, the run stops with exit code 1 in these cases:
 
 A version file that `.gitignore` excludes and git does not track cannot go into a commit. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. A tag that they share is still created. Exception: `bump auto` on a single module commits nothing, so it still creates the tag.
 
+The same applies to a version file that `git add` refuses, for example a file in a git submodule. Before sley creates a tag, it also makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the new version, sley creates no tag for that module and exits 1.
+
 With `--format json` or `--quiet`, sley does not print the commit and tag lines.
 
 ::: info
@@ -108,11 +110,15 @@ The `tag-prereleases` option controls whether git tags are created for pre-relea
 - **`false` (default)**: Tags are only created for stable releases
 - **`true`**: Tags are created for all versions, including pre-releases
 
-With `auto-create: true`, this option also applies to `sley bump`. When it is `false`, a bump to a pre-release writes the files but makes no release commit and no tag. A module can set its own value in its `.sley.yaml`. In a run with many modules, the release commit of the other modules also includes the files of the pre-release module.
+With `auto-create: true`, this option also applies to `sley bump`. When it is `false`, a bump to a pre-release writes the files but makes no release commit and no tag. sley then prints one line to tell you this, but not with `--quiet` or `--format json`. A module can set its own value in its `.sley.yaml`. In a run with many modules, the release commit of the other modules also includes the files of the pre-release module.
 
 The files stay uncommitted. A `release-gate` rule that requires a clean worktree then stops the next bump until you commit them. The next changelog starts at the last tag.
 
 `sley tag create` does not use this option.
+
+::: warning Repeat `prefix` in a module section
+A `tag-manager` section in the `.sley.yaml` of a module replaces the root section. Without `prefix`, the module gets the default `v`: its tag is then `v1.0.1`, not `web/v1.0.1`. Set `prefix` again in the module section.
+:::
 
 ### GPG Signing
 
