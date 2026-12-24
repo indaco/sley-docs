@@ -48,7 +48,7 @@ A version file that `.gitignore` excludes and git does not track cannot go into 
 
 A version file that `git add` refuses, for example a file in a git submodule, also gets no tag. Sley leaves it out of the commit and exits 1. For a symbolic link, sley stages the target first, then each link to it. If `git add` refuses one of them, the module gets no tag. Before sley creates a tag, it makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the target, but has a normal file where the link is now, sley reads that file. If the commit does not have the new version, sley creates no tag for that module and exits 1.
 
-A pre-release that gets no tag does not need its file in the commit. If git ignores that file or its changes, and the run makes a release commit, sley prints a warning. If `git add` refuses that file, and the commit has no old version of it, sley prints a warning and exits 0. If the commit has an old version of it, sley exits 1.
+A pre-release that gets no tag does not need its file in the commit. If git ignores that file or its changes, and the run releases another module, sley prints a warning. If `git add` refuses that file, and the commit has no old version of it, sley prints a warning and exits 0. If the commit has an old version of it, sley exits 1.
 
 Modules with the same tag name share one tag:
 
