@@ -31,13 +31,22 @@ With just `enabled: true`, you get access to the `sley tag` commands for manual 
 
 With both `enabled: true` and `auto-create: true`, the plugin integrates with the bump workflow:
 
-1. **Before bump**: validates that the target tag doesn't already exist (fail-fast)
+1. **Before bump**: stops if the target tag already exists, or if a file cannot be released (see below)
 2. **After bump**: runs post-bump actions (changelog, dependency sync, etc.)
 3. **Commit**: stages and commits all changed files that git does not ignore, also untracked files, using the `commit-message-template`
 4. **Tag**: creates a git tag pointing to the release commit
 5. Optionally pushes the tag to the remote repository
 
 With `bump --all`, sley makes one release commit for all modules, then creates the tag of each module on that commit. Modules that have the same tag name share one tag. If there is nothing to commit, sley creates the tags on the current commit.
+
+Before sley writes a file, the run stops with exit code 1 in these cases:
+
+- git ignores changes (`assume-unchanged` or `skip-worktree`) to a version file, or to a file that `dependency-check` syncs.
+- The repository has an unmerged path. Resolve the merge conflict first.
+
+A version file that `.gitignore` excludes and git does not track cannot go into a commit. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. A tag that they share is still created.
+
+With `--format json` or `--quiet`, sley does not print the commit and tag lines.
 
 ::: info
 In automatic mode, sley commits all changed files before creating the tag, ensuring the tag points to the correct release commit.
@@ -99,6 +108,12 @@ The `tag-prereleases` option controls whether git tags are created for pre-relea
 - **`false` (default)**: Tags are only created for stable releases
 - **`true`**: Tags are created for all versions, including pre-releases
 
+With `auto-create: true`, this option also applies to `sley bump`. When it is `false`, a bump to a pre-release writes the files but makes no release commit and no tag. A module can set its own value in its `.sley.yaml`. In a run with many modules, the release commit of the other modules also includes the files of the pre-release module.
+
+The files stay uncommitted. A `release-gate` rule that requires a clean worktree then stops the next bump until you commit them. The next changelog starts at the last tag.
+
+`sley tag create` does not use this option.
+
 ### GPG Signing
 
 The `sign` option enables GPG-signed tags using `git tag -s`.
@@ -130,7 +145,7 @@ Available placeholders:
 
 ### Commit Message Template
 
-When `auto-create: true`, sley commits all changed files that git does not ignore before it creates the tag. This includes untracked files and changes that are not from the bump. If git ignores changes to a version file (`assume-unchanged` or `skip-worktree`), sley creates no tag for that module. The `commit-message-template` option controls the commit message for that commit. It supports the same placeholders as `message-template`.
+When `auto-create: true`, sley commits all changed files that git does not ignore before it creates the tag. This includes untracked files and changes that are not from the bump. The `commit-message-template` option controls the commit message for that commit. It supports the same placeholders as `message-template`.
 
 ```yaml
 plugins:
@@ -140,14 +155,19 @@ plugins:
     commit-message-template: "release: {version} [{date}]"
 ```
 
-With `bump --all`, one commit covers all modules. Each placeholder has the distinct values of the modules, joined with `, `. With the default template, the subject is:
+With a bump of more than one module (`--all`, `--modules`, `--pattern`), one commit covers all modules. Each placeholder has the distinct non-empty values of the modules, joined with `, `. Use `{version}`, not `{major}.{minor}.{patch}`.
+
+When the template is the default and the run has more than one tag, sley uses a short subject and lists the tags in the body:
 
 ```text
-chore(release): api/v1.0.6, web/v2.0.6
+chore(release): 2 tags
+
+api/v1.0.6
+web/v2.0.6
 ```
 
 ::: warning
-With many modules, this subject can be long. A `commit-msg` hook that limits the length of the subject can reject the commit. Then sley creates no tag, and the new versions stay in the version files. To prevent this, set a `commit-message-template` without placeholders, such as `chore(release): release modules`.
+A custom template keeps its subject, which can be long with many modules. A `commit-msg` hook that limits the length of the subject can reject the commit. Then sley creates no tag, and the new versions stay in the version files.
 :::
 
 ## Tag Formats

@@ -322,7 +322,7 @@ See [Monorepo Support](/guide/monorepo/) for detailed information on versioning 
 
 ### Pre-release Tagging
 
-By default, the `tag-manager` plugin does not create tags for pre-release versions. To enable pre-release tagging:
+By default, the `tag-manager` plugin does not create tags for pre-release versions. With `auto-create: true`, a bump to a pre-release also makes no release commit. To enable pre-release tagging:
 
 ```yaml
 # .sley.yaml
