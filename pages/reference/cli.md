@@ -278,22 +278,22 @@ Bump semantic version.
 sley bump <patch|minor|major|pre|auto|release> [options]
 ```
 
-| Option                | Description                                                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pre`               | Set pre-release label after bump (for patch/minor/major)                                                                                        |
-| `--meta`              | Set build metadata after bump                                                                                                                   |
-| `--preserve-meta`     | Keep existing build metadata                                                                                                                    |
-| `--all`, `-a`         | Operate on all discovered modules; runs the pipeline per module (validation, bump, changelog, audit log, dep-check, hooks), then one commit      |
-| `--module`, `-m`      | Operate on specific module by name; runs the full pipeline for that module                                                                      |
-| `--modules`           | Operate on multiple modules (comma-separated)                                                                                                   |
-| `--pattern`           | Operate on modules matching glob pattern                                                                                                        |
-| `--yes`, `-y`         | Auto-select all modules without prompting (implies --all)                                                                                       |
-| `--non-interactive`   | Disable interactive prompts (CI mode)                                                                                                           |
-| `--parallel`          | Execute operations in parallel                                                                                                                  |
-| `--fail-fast`         | Stop on first error (default)                                                                                                                   |
-| `--continue-on-error` | Continue even if some modules fail                                                                                                              |
-| `--quiet`, `-q`       | Suppress per-module output                                                                                                                      |
-| `--format`            | Output format: text, json, table (default: "text")                                                                                              |
+| Option                | Description                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--pre`               | Set pre-release label after bump (for patch/minor/major)                                                                                    |
+| `--meta`              | Set build metadata after bump                                                                                                               |
+| `--preserve-meta`     | Keep existing build metadata                                                                                                                |
+| `--all`, `-a`         | Operate on all discovered modules; runs the pipeline per module (validation, bump, changelog, audit log, dep-check, hooks), then one commit |
+| `--module`, `-m`      | Operate on specific module by name; runs the full pipeline for that module                                                                  |
+| `--modules`           | Operate on multiple modules (comma-separated)                                                                                               |
+| `--pattern`           | Operate on modules matching glob pattern                                                                                                    |
+| `--yes`, `-y`         | Auto-select all modules without prompting (implies --all)                                                                                   |
+| `--non-interactive`   | Disable interactive prompts (CI mode)                                                                                                       |
+| `--parallel`          | Execute operations in parallel                                                                                                              |
+| `--fail-fast`         | Stop on first error (default)                                                                                                               |
+| `--continue-on-error` | Continue even if some modules fail                                                                                                          |
+| `--quiet`, `-q`       | Suppress per-module output                                                                                                                  |
+| `--format`            | Output format: text, json, table (default: "text")                                                                                          |
 
 **Subcommands:**
 
