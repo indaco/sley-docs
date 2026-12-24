@@ -329,6 +329,7 @@ By default, the `tag-manager` plugin does not create tags for pre-release versio
 plugins:
   tag-manager:
     enabled: true
+    auto-create: true
     tag-prereleases: true
 ```
 

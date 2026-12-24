@@ -39,14 +39,19 @@ With both `enabled: true` and `auto-create: true`, the plugin integrates with th
 
 With `bump --all`, sley makes one release commit for all modules, then creates the tag of each module on that commit. Modules that have the same tag name share one tag. If there is nothing to commit, sley creates the tags on the current commit.
 
-Before sley writes a file, the run stops with exit code 1 in these cases:
+For a version that gets a tag, the run stops with exit code 1 before sley writes a file in these cases:
 
 - git ignores changes (`assume-unchanged` or `skip-worktree`) to a version file, or to a file that `dependency-check` syncs.
 - The repository has an unmerged path. Resolve the merge conflict first.
 
-A version file that `.gitignore` excludes and git does not track cannot go into a commit. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. A tag that they share is still created. Exception: `bump auto` on a single module commits nothing, so it still creates the tag.
+A version file that `.gitignore` excludes and git does not track cannot go into a commit. The same applies to a link to such a file. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. Exception: `bump auto` on a single module does not stage its version file. It commits the other changed files and creates the tag. The exception is only for a file that `.gitignore` excludes, not for a file in a submodule.
 
-The same applies to a version file that `git add` refuses, for example a file in a git submodule. Before sley creates a tag, it also makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the new version, sley creates no tag for that module and exits 1.
+A version file that `git add` refuses, for example a file in a git submodule, also gets no tag, and sley leaves it out of the commit. Before sley creates a tag, it makes sure that the commit has the new version. For a symbolic link, it reads the target of the link. If the commit does not have the new version, sley creates no tag for that module and exits 1.
+
+Modules with the same tag name share one tag:
+
+- If the commit has an old version of one of these modules, sley does not create the tag. The message of the release commit can still name it.
+- If the version file of a module is not in the commit at all (ignored and untracked, or in a submodule), sley creates the tag for the other modules.
 
 With `--format json` or `--quiet`, sley does not print the commit and tag lines.
 
