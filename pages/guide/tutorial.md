@@ -84,7 +84,7 @@ sley show
 :::
 
 ::: tip Auto-commit and tag on bump
-If `tag-manager` has `auto-create: true` in `.sley.yaml`, `sley bump` automatically commits `.version` and creates the git tag. No manual `git commit` needed.
+If `tag-manager` has `auto-create: true` in `.sley.yaml`, `sley bump` automatically commits `.version` and creates the git tag. No manual `git commit` needed. By default, a pre-release gets no commit and no tag. See [Pre-release Tagging](/guide/pre-release#pre-release-tagging).
 :::
 
 ## Step 4: Create a Git Tag
