@@ -117,7 +117,7 @@ The files stay uncommitted. A `release-gate` rule that requires a clean worktree
 `sley tag create` does not use this option.
 
 ::: warning Repeat `prefix` in a module section
-A `tag-manager` section in the `.sley.yaml` of a module replaces the root section. Without `prefix`, the module gets the default `v`: its tag is then `v1.0.1`, not `web/v1.0.1`. Set `prefix` again in the module section.
+When the `.sley.yaml` of a module has its own `tag-manager` section, set `prefix` there again. Without it, the module gets the default `v`, not the root prefix: its tag is then `v1.0.1`, not `web/v1.0.1`.
 :::
 
 ### GPG Signing
