@@ -44,7 +44,7 @@ Before sley writes a file, the run stops with exit code 1 in these cases:
 - git ignores changes (`assume-unchanged` or `skip-worktree`) to a version file, or to a file that `dependency-check` syncs.
 - The repository has an unmerged path. Resolve the merge conflict first.
 
-A version file that `.gitignore` excludes and git does not track cannot go into a commit. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. A tag that they share is still created.
+A version file that `.gitignore` excludes and git does not track cannot go into a commit. After the bump, sley creates no tag for that module and exits 1. The other modules get their release. A tag that they share is still created. Exception: `bump auto` on a single module commits nothing, so it still creates the tag.
 
 With `--format json` or `--quiet`, sley does not print the commit and tag lines.
 
