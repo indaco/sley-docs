@@ -224,7 +224,7 @@ sley tag delete v1.2.3
 sley tag delete v1.2.3 --remote  # Also delete from remote
 ```
 
-With `--remote`, sley deletes the remote tag first. If that step fails, the local tag stays, and you can run the same command again.
+With `--remote`, sley deletes the remote tag first. If that step fails, the local tag stays. While the remote still has the tag, you can run the same command again. If the remote does not have the tag, delete the local tag without `--remote`.
 
 ### Monorepo Tagging
 
