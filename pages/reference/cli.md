@@ -627,6 +627,8 @@ sley tag delete <tag-name> [options]
 | ---------- | ------------------------------- |
 | `--remote` | Also delete the tag from remote |
 
+With `--remote`, sley deletes the remote tag first. If that step fails, the local tag stays. While the remote still has the tag, you can run the same command again. If the remote does not have the tag, delete the local tag without `--remote`.
+
 ### `changelog`
 
 Manage changelog files.
