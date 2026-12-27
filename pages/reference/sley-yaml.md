@@ -413,6 +413,8 @@ When a module has its own `.sley.yaml`, sley merges it with the root config:
 | **`pre-release-hooks`**                                                            | Additive merge; root hooks run first                          |
 | **`path`, `theme`, `workspace`**                                                   | Root values only - not overridden by module                   |
 
+`tag-prereleases` is an exception in `sley bump`: when the `tag-manager` section of a module does not set it, sley uses the root value.
+
 ## See Also
 
 - [Configuration Overview](/config/) - Configuration methods and precedence
