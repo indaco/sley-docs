@@ -91,7 +91,7 @@ During a version bump, extensions and plugins execute in a specific order:
         { name: 'release-gate', description: 'Validates pre-conditions (clean worktree, branch, WIP)' },
         { name: 'version-validator', description: 'Validates version policy' },
         { name: 'dependency-check', description: 'Validates file consistency' },
-        { name: 'tag-manager', description: 'Validates tag does not exist' }
+        { name: 'tag-manager', description: 'Validates that git can create the tag' }
       ]
     },
     {

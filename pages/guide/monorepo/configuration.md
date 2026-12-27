@@ -119,7 +119,7 @@ For a workspace with a root module and an `adapters/redis` submodule, this produ
 The root module's `{module_path}` resolves to empty, and the leading `/` is trimmed automatically, producing `v1.0.0` (not `/v1.0.0`).
 
 ::: warning
-Using `{module_path}` in `prefix` without a `workspace` section triggers a config validation warning. The variable resolves to empty outside workspace mode.
+Using `{module_path}` in `prefix` without a `workspace` section triggers a config validation warning. Outside workspace mode, the variable is the directory of the `.version` file. It is empty when that file is in the current directory.
 :::
 
 ### Explicit Module Definition
