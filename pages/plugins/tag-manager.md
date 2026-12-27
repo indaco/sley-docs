@@ -25,7 +25,7 @@ The plugin operates in two modes depending on the `auto-create` setting:
 
 ### Manual mode (`auto-create: false`, default)
 
-With just `enabled: true`, you get access to the `sley tag` commands for manual tag management. Version bumps are not affected - no tag validation or creation happens during `sley bump`.
+With just `enabled: true`, you get access to the `sley tag` commands for manual tag management. `sley bump` does no tag validation and creates no tag, with two exceptions: a module can set `auto-create: true` in its own `.sley.yaml`, and `sley bump` stops if the `.sley.yaml` of a module that it bumps is invalid. `sley tag create`, `sley tag list`, and `sley tag push` without a tag name also stop on an invalid module `.sley.yaml`, see [Per-Module Config Overrides](#per-module-config-overrides).
 
 ### Automatic mode (`auto-create: true`)
 
@@ -58,7 +58,7 @@ Modules with the same tag name share one tag:
 With `--format json` or `--quiet`, sley does not print the commit and tag lines.
 
 ::: info
-In automatic mode, sley commits all changed files before creating the tag, ensuring the tag points to the correct release commit.
+In automatic mode, sley commits all modified and untracked files that git does not ignore, then creates the tag, so the tag points to the release commit. The commit is not limited to the files of the bump. With `push: true`, the push of the tag also publishes this commit, and all earlier local commits that are not on the remote. A module that sets `auto-create: true` does the same, also when the root does not.
 :::
 
 ## Configuration
@@ -97,18 +97,18 @@ plugins:
 
 ### Configuration Options
 
-| Option                    | Type   | Default                   | Description                                                               |
-| ------------------------- | ------ | ------------------------- | ------------------------------------------------------------------------- |
-| `enabled`                 | bool   | false                     | Enable the plugin (required for `sley tag` commands)                      |
-| `prefix`                  | string | `"v"`                     | Prefix for tag names (supports `{module_path}` for monorepos)             |
-| `annotate`                | bool   | true                      | Create annotated tags (vs lightweight)                                    |
-| `tag-prereleases`         | bool   | false                     | Create tags for pre-release versions                                      |
-| `auto-create`             | bool   | false                     | Automatically validate and create tags during bumps                       |
-| `push`                    | bool   | false                     | Push tags to remote after creation                                        |
-| `commit-message-template` | string | `"chore(release): {tag}"` | Template for the commit message created before tagging (auto-create only) |
-| `message-template`        | string | `"Release {version}"`     | Template for tag message with placeholders                                |
-| `sign`                    | bool   | false                     | Create GPG-signed tags (implies annotated)                                |
-| `signing-key`             | string | `""`                      | GPG key ID for signing (uses git default if empty)                        |
+| Option                    | Type   | Default                   | Description                                                                          |
+| ------------------------- | ------ | ------------------------- | ------------------------------------------------------------------------------------ |
+| `enabled`                 | bool   | false                     | Enable the plugin (required for `sley tag` commands)                                 |
+| `prefix`                  | string | `"v"`                     | Prefix for tag names (supports `{module_path}` for monorepos)                        |
+| `annotate`                | bool   | true                      | Create annotated tags (vs lightweight)                                               |
+| `tag-prereleases`         | bool   | false                     | Create tags for pre-release versions                                                 |
+| `auto-create`             | bool   | false                     | Automatically validate and create tags during bumps                                  |
+| `push`                    | bool   | false                     | Push tags to remote after creation                                                   |
+| `commit-message-template` | string | `"chore(release): {tag}"` | Template for the commit message created before tagging (auto-create only)            |
+| `message-template`        | string | `"Release {version}"`     | Template for tag message with placeholders                                           |
+| `sign`                    | bool   | false                     | Create GPG-signed tags (implies annotated)                                           |
+| `signing-key`             | string | `""`                      | GPG key ID for signing (uses git default if empty; in a module, empty means not set) |
 
 ### Pre-release Tagging Behavior
 
@@ -122,10 +122,6 @@ With `auto-create: true`, this option also applies to `sley bump`. When it is `f
 The files stay uncommitted. A `release-gate` rule that requires a clean worktree then stops the next bump until you commit them. The next changelog starts at the last tag.
 
 `sley tag create` does not use this option.
-
-::: warning Repeat `prefix` in a module section
-When the `.sley.yaml` of a module has its own `tag-manager` section, set `prefix` there again. Without it, the module gets the default `v`, not the root prefix: its tag is then `v1.0.1`, not `web/v1.0.1`.
-:::
 
 ### GPG Signing
 
@@ -238,7 +234,15 @@ plugins:
     prefix: "cobra/v"
 ```
 
-Module-level settings override the root configuration. If no module `.sley.yaml` exists, the root config is used.
+A module can set each tag-manager option. An option that the module does not set comes from the root. `enabled` always comes from the root. If no module `.sley.yaml` exists, the root config is used.
+
+To stop the automatic tags of a module, set `auto-create: false` in its `.sley.yaml`.
+
+In `sley bump`, a commit for one module uses the `commit-message-template` of that module, and a commit for two or more modules uses the template of the root. A tag that two or more modules share keeps the prefix of its modules. For `push`, `sign`, `annotate`, `signing-key` and `message-template`, it uses the value of the modules when they all agree, and the root value when they do not. When all agree on `push: true` but not on `sign`, `push` comes from the root. A root with `push: true` and `sign: false` still pushes such a tag unsigned, also when a module has `sign: true`. These rules count the modules that get a tag in the run, not all modules in the commit. A shared tag also counts a module that fails or is refused. `sley bump` reads the root `.sley.yaml` when it starts, so a change that a pre-bump hook makes to it has no effect on that run. It reads the settings of each module once, after the pre-bump hooks and before it writes the version. A later change of a module `.sley.yaml`, also by a post-bump hook, does not change the commit and tag settings or the post-bump extensions of that run. In a module, an empty value means "not set".
+
+`sley tag create --all` uses the same rule for a shared tag. It makes no commit, and it counts each selected module whose version it can read: `auto-create` and `tag-prereleases` have no effect there. `--push` wins. `--message` wins for annotated and signed tags.
+
+`sley tag create`, `sley tag list` and `sley tag push` without a tag name stop with an error when the `.sley.yaml` of the module that they use is invalid. With `--all`, `tag create` checks all modules first and makes no tag.
 
 ## Usage
 
@@ -306,7 +310,7 @@ Behavior:
 - Per-module config is loaded from the module's `.sley.yaml` (if present) and merged with root
 - Prefix is interpolated per module using `{module_path}`
 - **Duplicate tags are skipped** with an info message (not fatal)
-- Individual module failures do not stop other modules
+- Individual module failures do not stop other modules, except an invalid module `.sley.yaml`: it stops the run before the first tag
 - A summary error is reported if any modules failed: `X of Y module(s) failed tag creation`
 
 To recover from a partial failure, re-run `sley tag create --all`. Existing tags are skipped; only missing ones are created.

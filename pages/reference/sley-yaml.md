@@ -84,7 +84,7 @@ Most projects use the default `.version` in the project root. Custom paths are u
 The `theme` option customizes the appearance of interactive TUI elements:
 
 ```yaml
-theme: sley      # default
+theme: sley # default
 theme: catppuccin
 theme: dracula
 ```
@@ -405,15 +405,14 @@ plugins:
 
 When a module has its own `.sley.yaml`, sley merges it with the root config:
 
-| Field                                                                              | Merge behavior                                                |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Plugin pointer fields** (tag-manager, version-validator, dependency-check, etc.) | Module non-nil value wins; otherwise root applies             |
-| **`commit-parser`**                                                                | Root wins (workspace-level setting)                           |
-| **`extensions`**                                                                   | Additive merge, deduplicated by name; module wins on conflict |
-| **`pre-release-hooks`**                                                            | Additive merge; root hooks run first                          |
-| **`path`, `theme`, `workspace`**                                                   | Root values only - not overridden by module                   |
-
-`tag-prereleases` is an exception in `sley bump`: when the `tag-manager` section of a module does not set it, sley uses the root value.
+| Field                                                                 | Merge behavior                                                                      |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Plugin pointer fields** (version-validator, dependency-check, etc.) | Module non-nil value wins; otherwise root applies                                   |
+| **tag-manager**                                                       | Merged option by option; a missing option comes from the root. `enabled`: root only |
+| **`commit-parser`**                                                   | Root wins (workspace-level setting)                                                 |
+| **`extensions`**                                                      | Additive merge, deduplicated by name; module wins on conflict                       |
+| **`pre-release-hooks`**                                               | Additive merge; root hooks run first                                                |
+| **`path`, `theme`, `workspace`**                                      | Root values only - not overridden by module                                         |
 
 ## See Also
 
