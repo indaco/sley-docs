@@ -131,7 +131,7 @@ Note: behavior depends on your versioning model. With `versioning: independent`,
 
 **Cause**: Older versions only updated `.version` files when `--all` was used. Pre-bump validations, post-bump actions (changelog, tags, audit log, dep-sync), and extension hooks were all skipped.
 
-**Fix**: Upgrade to the latest version of sley. The full plugin pipeline (pre-bump validation, version write, post-bump actions, extension hooks, commit, tag) now runs per module.
+**Fix**: Upgrade to the latest version of sley. The full plugin pipeline (pre-bump validation, version write, post-bump actions, extension hooks) now runs per module. Then, with `auto-create: true`, sley makes one release commit for all modules and creates their tags.
 
 ## `sley bump --module <name>` skips changelog and tags
 
