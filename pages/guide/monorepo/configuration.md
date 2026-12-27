@@ -174,12 +174,13 @@ plugins:
 
 A module can have its own `.sley.yaml` that overrides root plugin settings. The merge rules:
 
-| What                                                             | Behavior                                                      |
-| ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Plugin pointer fields** (tag-manager, version-validator, etc.) | Module non-nil value wins; otherwise root applies             |
-| **Extensions and pre-release-hooks**                             | Additive merge, deduplicated by name; module wins on conflict |
-| **commit-parser**                                                | Root wins (workspace-level setting)                           |
-| **path, workspace**                                              | Root values only - not overridden by module config            |
+| What                                                | Behavior                                                                            |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Plugin pointer fields** (version-validator, etc.) | Module non-nil value wins; otherwise root applies                                   |
+| **tag-manager**                                     | Merged option by option; a missing option comes from the root. `enabled`: root only |
+| **Extensions and pre-release-hooks**                | Additive merge, deduplicated by name; module wins on conflict                       |
+| **commit-parser**                                   | Root wins (workspace-level setting)                                                 |
+| **path, workspace**                                 | Root values only - not overridden by module config                                  |
 
 ```yaml
 # services/api/.sley.yaml

@@ -100,12 +100,13 @@ plugins:
 
 When a module has its own `.sley.yaml`, sley merges it with the root config:
 
-| Field                                     | Merge behavior                               |
-| ----------------------------------------- | -------------------------------------------- |
-| Plugin pointer fields (tag-manager, etc.) | Module non-nil value wins                    |
-| `commit-parser`                           | Root wins (workspace-level setting)          |
-| `extensions`, `pre-release-hooks`         | Additive; module entry wins on name conflict |
-| `path`, `theme`, `workspace`              | Root only - module values ignored            |
+| Field                                           | Merge behavior                                                                      |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Plugin pointer fields (version-validator, etc.) | Module non-nil value wins                                                           |
+| **tag-manager**                                 | Merged option by option; a missing option comes from the root. `enabled`: root only |
+| `commit-parser`                                 | Root wins (workspace-level setting)                                                 |
+| `extensions`, `pre-release-hooks`               | Additive; module entry wins on name conflict                                        |
+| `path`, `theme`, `workspace`                    | Root only - module values ignored                                                   |
 
 ## Configuration Methods
 

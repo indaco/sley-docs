@@ -563,7 +563,9 @@ sley tag create [options]
 | `--yes`, `-y`         | Auto-select all modules without prompting            |
 | `--continue-on-error` | Continue if some modules fail                        |
 
-The tag name and format are determined by the tag-manager plugin configuration. When using `--all`, sley iterates every module, loads per-module config, and interpolates the tag prefix. Duplicate tags are skipped with an info message (not fatal). Individual module failures do not stop other modules. In single-module mode, attempting to create a tag that already exists results in an error.
+The tag name and format are determined by the tag-manager plugin configuration. When using `--all`, sley iterates every module, loads per-module config, and interpolates the tag prefix. Duplicate tags are skipped with an info message (not fatal). Individual module failures do not stop other modules, except an invalid module `.sley.yaml`. In single-module mode, attempting to create a tag that already exists results in an error.
+
+For a tag name that two or more modules of the run share, `push`, `sign`, `annotate`, `signing-key` and `message-template` use the value of the modules when they all agree, and the root value when they do not. When all agree on `push: true` but not on `sign`, `push` comes from the root. A root with `push: true` and `sign: false` still pushes such a tag unsigned, also when a module has `sign: true`. The module order has no effect. `--push` still applies, and `--message` applies to annotated and signed tags. An invalid module `.sley.yaml` is an error: `tag create --all` then makes no tag.
 
 **Examples:**
 
@@ -598,7 +600,7 @@ sley tag list [options]
 | `--all`, `-a`    | List tags for all discovered modules  |
 | `--module`, `-m` | List tags for specific module by name |
 
-Tags are sorted by semantic version in descending order (newest first).
+Tags are sorted by semantic version in descending order (newest first). An invalid `.sley.yaml` of the module is an error.
 
 #### `tag push`
 
@@ -613,7 +615,7 @@ sley tag push [tag-name] [options]
 | `--all`, `-a`    | Push tags for all discovered modules |
 | `--module`, `-m` | Push tag for specific module by name |
 
-If no tag name is provided, pushes the tag corresponding to the current version in .version file.
+If no tag name is provided, pushes the tag corresponding to the current version in .version file. In that case, an invalid `.sley.yaml` of the module is an error.
 
 #### `tag delete`
 

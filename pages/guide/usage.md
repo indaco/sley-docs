@@ -434,7 +434,8 @@ See [Monorepo Workflows](/guide/monorepo/workflows) for detailed examples across
 ```bash
 sley tag create             # Create tag for current version
 sley tag create --push      # Create and push
-sley tag create --all       # Tag all modules (skips duplicates, continues on failure)
+sley tag create --all       # Tag all modules (skips duplicates, goes on after a failed tag)
+                            # An invalid module .sley.yaml stops it before the first tag
 sley tag create --all --push  # Tag and push all modules
 sley tag list               # List version tags
 ```
